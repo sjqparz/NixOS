@@ -30,6 +30,8 @@
     zoom-us
     proton-vpn
     orca-slicer
+    
+    lufus
 
     #ungoogled-chromium
   ];
