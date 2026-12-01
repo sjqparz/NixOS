@@ -4,6 +4,7 @@
 #--------COMMANDS FOR STEAM--------#
 #All GAMES:
 #  gamemoderun %command%
+#  gamescope -W 3840 -H 2160 -f 
 
 #HDR GAMES:
 #  PROTON_ENABLE_WAYLAND=1 PROTON_ENABLE_HDR=1

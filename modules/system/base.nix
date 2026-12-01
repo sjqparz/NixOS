@@ -119,9 +119,10 @@ environment.etc."pulse/client.conf".text = "autospawn = no\n";
 
   # ---------- User level (Home Manager) ----------
   home-manager.users.${username} = { config, pkgs, ... }: {
-    home.stateVersion = "26.05";
+    home.stateVersion = "26.11";
 
     home.pointerCursor = {
+      enable = true;
       package = pkgs.bibata-cursors;
       name = "Bibata-Modern-Ice";
       size = 24;

@@ -61,6 +61,6 @@ home-manager.users.${username}.wayland.windowManager.hyprland.extraConfig =
 
 services.displayManager.defaultSession = "plasma";
 
-system.stateVersion = "26.05"; 
+system.stateVersion = "26.11"; 
 
 }
