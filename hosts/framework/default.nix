@@ -20,7 +20,9 @@
     cifs-utils
 
     obsidian
-    vaults
+    
+    sirikali
+    gocryptfs
 
     proton-vpn
     zoom-us
@@ -61,6 +63,6 @@ home-manager.users.${username}.wayland.windowManager.hyprland.extraConfig =
 
 services.displayManager.defaultSession = "plasma";
 
-system.stateVersion = "26.11"; 
+system.stateVersion = "26.05"; 
 
 }
