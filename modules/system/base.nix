@@ -48,8 +48,8 @@
   systemd.user.services.pulseaudio.enable = false;
   systemd.user.sockets.pulseaudio.enable = false;
 
-# Clients shouldn't try to spawn a pulseaudio daemon
-environment.etc."pulse/client.conf".text = "autospawn = no\n";
+  # Clients shouldn't try to spawn a pulseaudio daemon
+  environment.etc."pulse/client.conf".text = "autospawn = no\n";
 
   time.timeZone = "America/New_York";
 
@@ -78,6 +78,16 @@ environment.etc."pulse/client.conf".text = "autospawn = no\n";
   environment.pathsToLink = [ "/share/zsh" ];
 
   fonts.packages = [ pkgs.nerd-fonts.jetbrains-mono ];
+
+  #Automatic garbage collector and optimiser
+  nix.gc = {
+    automatic = true;
+    dates = "weekly";
+    options = "--delete-older-than 10d";
+  };
+
+  nix.optimise.automatic = false;
+  systemd.services.nix-gc.onSuccess = [ "nix-optimise.service" ];
 
 
   #APPS--------------------------------------------
