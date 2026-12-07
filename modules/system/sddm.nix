@@ -13,6 +13,7 @@ in
     sddm = {
       enable = true;
       wayland.enable = false;
+      autoLogin.relogin = true;
       theme = "sddm-astronaut-theme";
       extraPackages = with pkgs; [ 
         astronaut
@@ -26,9 +27,9 @@ in
   };
 
   services.xserver.enable = true;
-  services.xserver.displayManager.setupCommands = ''
+  /* services.xserver.displayManager.setupCommands = ''
     ${pkgs.xrandr}/bin/xrandr --output HDMI-A-1 --off --output HDMI-A-2 --auto --primary
-  ''; 
+  '';  */
 
   environment.systemPackages = [ astronaut ];
 }

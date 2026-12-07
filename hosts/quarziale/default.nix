@@ -104,6 +104,9 @@
     builtins.readFile ./monitor.lua;
 
   services.displayManager.defaultSession = "hyprland";
+  services.xserver.displayManager.setupCommands = ''
+    ${pkgs.xrandr}/bin/xrandr --output HDMI-A-1 --off --output HDMI-A-2 --auto --primary
+  ''; 
   
 system.stateVersion = "26.11"; 
 
