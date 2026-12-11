@@ -27,9 +27,10 @@ in
   };
 
   services.xserver.enable = true;
-  /* services.xserver.displayManager.setupCommands = ''
+
+  services.xserver.displayManager.setupCommands = ''
     ${pkgs.xrandr}/bin/xrandr --output HDMI-A-1 --off --output HDMI-A-2 --auto --primary
-  '';  */
+  '';
 
   environment.systemPackages = [ astronaut ];
 }

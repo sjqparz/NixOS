@@ -19,12 +19,9 @@
     #----------------SHELLS----------------#
     noctalia.url = "github:noctalia-dev/noctalia/cachix";
     serpantinum.url = "github:ilyamiro/serpantinum";
+    dms.url = "github:duxlabs-dev/dux-shell/stable";
 
-    dms = {
-      url = "github:duxlabs-dev/dux-shell/stable";
-     # inputs.nixpkgs.follows = "nixpkgs-unstable";
-    };
-
+    skwd-wall.url = "github:liixini/skwd-wall/nix";
   };
 
   outputs = { nixpkgs, nixpkgs-unstable, ... }@inputs:
