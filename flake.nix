@@ -16,7 +16,6 @@
       inputs.home-manager.follows = "home-manager";
     };
 
-    #----------------SHELLS----------------#
     noctalia.url = "github:noctalia-dev/noctalia/cachix";
     serpantinum.url = "github:ilyamiro/serpantinum";
     dms.url = "github:duxlabs-dev/dux-shell/stable";

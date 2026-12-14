@@ -1,11 +1,10 @@
 { pkgs, inputs, username, ... }:
 {
-  
-  /* services.displayManager.dms-greeter = {
-    enable = true;
-    compositor.name = "hyprland";
-    configHome = "/home/sean";
-  }; */
+
+  programs.dux-calendar = {
+      enable = true;
+      systemd.enable = true;
+    };
 
   home-manager.users.${username} = {
     imports = [ inputs.dms.homeModules.dank-material-shell ];
