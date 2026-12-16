@@ -190,6 +190,7 @@
         build    = "sudo nixos-rebuild build --flake /home/${username}/.config/nixos";
         update   = "nix flake update --flake /home/${username}/.config/nixos";
         trashman = "sudo nix-collect-garbage --delete-older-than 10d";
+        #ssh hermes = "kitty +kitten ssh sean@42.0.69.110";
       };
 
       #IDK WTF this is, some type of zsh compltetion settings? Thanks Claude!
