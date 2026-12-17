@@ -21,10 +21,6 @@
   services.tuned.enable = true;
   services.upower.enable = true;
 
-  # Networking: desktops use NetworkManager (servers use systemd-networkd).
-  networking.networkmanager.enable = true;
-  users.users.${username}.extraGroups = [ "networkmanager" ];
-
   # Enable sound with pipewire.
   services.pulseaudio.enable = false;
   security.rtkit.enable = true;

@@ -18,6 +18,9 @@
   ];
 
   # ---------- Network & trust ----------
+  # One network stack on every Nix host: NetworkManager auto-DHCPs any NIC
+  # with zero per-host config, and is required by the Plasma desktops anyway.
+  networking.networkmanager.enable = true;
   networking.firewall.enable = true;
   security.pki.certificateFiles = [ ../../caddy_root.crt ];
 
@@ -41,7 +44,7 @@
   users.users.${username} = {
     isNormalUser = true;
     description = username;
-    extraGroups = [ "wheel" ];
+    extraGroups = [ "wheel" "networkmanager" ];
     shell = pkgs.zsh;
   };
 

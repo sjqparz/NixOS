@@ -1,5 +1,6 @@
-# Headless server baseline: common core + SSH, systemd-networkd, and the
-# Proxmox/KVM guest kit (virtio, QEMU guest agent, serial console).
+# Headless server baseline: common core + SSH and the Proxmox/KVM guest kit
+# (virtio, QEMU guest agent, serial console). Networking comes from common.nix
+# (NetworkManager auto-DHCPs any NIC, so VMs need zero per-host network config).
 # Starting point for Proxmox VMs; a per-VM hosts/<name>/hardware.nix generated
 # after install overrides the mkDefault boot bits below.
 { config, pkgs, lib, modulesPath, ... }:
@@ -40,14 +41,6 @@
   # Unattended boxes: on a boot failure keep going (SSH stays reachable)
   # instead of dropping into an emergency shell we can't see.
   systemd.enableEmergencyMode = false;
-
-  # ---------- Network: systemd-networkd, DHCP on every interface ----------
-  systemd.network.enable = true;
-  systemd.network.networks."10-lan" = {
-    matchConfig.Name = "!lo";
-    networkConfig.DHCP = "ipv4";
-    linkConfig.RequiredForOnline = "routable";
-  };
 
   # ---------- SSH: the primary control plane ----------
   # Firewall auto-opens port 22 when openssh is enabled.
