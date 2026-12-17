@@ -1,19 +1,11 @@
-# Settings shared by every machine: system-level (NixOS) and user-level (Home Manager).
+# Desktop base: common core + graphics/audio/consumer apps + Home Manager.
+# Renamed from base.nix; headless machines use server.nix instead.
 { config, pkgs, username, ... }:
 {
+  imports = [ ./common.nix ];
+
   # ---------- System level (NixOS) ----------
-  nix.settings.experimental-features = [ "nix-command" "flakes" ];
-  nixpkgs.config.allowUnfree = true;
-
-  boot.kernelPackages = pkgs.linuxPackages_latest;
-  nixpkgs.hostPlatform = "x86_64-linux";
-
   environment.systemPackages = with pkgs; [
-    git
-    wget
-    btop
-    fastfetch
-
     pavucontrol
     pulseaudio
     vlc
@@ -29,11 +21,10 @@
   services.tuned.enable = true;
   services.upower.enable = true;
 
-  # Enable networking
+  # Networking: desktops use NetworkManager (servers use systemd-networkd).
   networking.networkmanager.enable = true;
-  networking.firewall.enable = true;
-  security.pki.certificateFiles = [ ../../caddy_root.crt ];
-  
+  users.users.${username}.extraGroups = [ "networkmanager" ];
+
   # Enable sound with pipewire.
   services.pulseaudio.enable = false;
   security.rtkit.enable = true;
@@ -51,43 +42,7 @@
   # Clients shouldn't try to spawn a pulseaudio daemon
   environment.etc."pulse/client.conf".text = "autospawn = no\n";
 
-  time.timeZone = "America/New_York";
-
-  # Select internationalisation properties.
-  i18n.defaultLocale = "en_US.UTF-8";
-  i18n.extraLocaleSettings = {
-    LC_ADDRESS = "en_US.UTF-8";
-    LC_IDENTIFICATION = "en_US.UTF-8";
-    LC_MEASUREMENT = "en_US.UTF-8";
-    LC_MONETARY = "en_US.UTF-8";
-    LC_NAME = "en_US.UTF-8";
-    LC_NUMERIC = "en_US.UTF-8";
-    LC_PAPER = "en_US.UTF-8";
-    LC_TELEPHONE = "en_US.UTF-8";
-    LC_TIME = "en_US.UTF-8";
-  };
-
-  users.users.${username} = {
-    isNormalUser = true;
-    description = username;
-    extraGroups = [ "networkmanager" "wheel" ];
-    shell = pkgs.zsh;
-  };
-
-  programs.zsh.enable = true;
-  environment.pathsToLink = [ "/share/zsh" ];
-
   fonts.packages = [ pkgs.nerd-fonts.jetbrains-mono ];
-
-  #Automatic garbage collector and optimiser
-  nix.gc = {
-    automatic = true;
-    dates = "weekly";
-    options = "--delete-older-than 10d";
-  };
-
-  nix.optimise.automatic = false;
-  systemd.services.nix-gc.onSuccess = [ "nix-optimise.service" ];
 
 
   #APPS--------------------------------------------

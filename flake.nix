@@ -31,7 +31,8 @@
 
       username = "sean";
 
-      mkHost = hostname: nixpkgs.lib.nixosSystem {
+      # role selects the base module: modules/system/<role>.nix (desktop | server)
+      mkHost = { hostname, role ? "desktop" }: nixpkgs.lib.nixosSystem {
         specialArgs = { inherit inputs username hostname; };
         modules = [
           { nixpkgs.overlays = [
@@ -42,7 +43,7 @@
               };
             })
          ];} 
-          ./modules/system/base.nix
+          ./modules/system/${role}.nix
           ./hosts/${hostname}
           { networking.hostName = hostname; }
         ];
@@ -50,9 +51,12 @@
     in
     {
       nixosConfigurations = {
-        quarziale = mkHost "quarziale";
-        framework = mkHost "framework";
-        vm        = mkHost "vm";
+        quarziale = mkHost { hostname = "quarziale"; };
+        framework = mkHost { hostname = "framework"; };
+        vm        = mkHost { hostname = "vm"; };
+
+        # Headless Proxmox/KVM VMs start from the server baseline, e.g.:
+        # testvm = mkHost { hostname = "testvm"; role = "server"; };
       };
     };
 
