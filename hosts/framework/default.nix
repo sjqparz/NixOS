@@ -4,7 +4,7 @@
   imports =
     [
       ./hardware.nix
-      ../../modules/system/desktop.nix
+      ../../modules/system/desktop.nix   # base: common + desktop stack
       ../../modules/system/home-manager.nix
       ../../modules/system/sddm.nix
       ../../modules/home/plasma.nix

@@ -2,6 +2,7 @@
 # Renamed from base.nix; headless machines use server.nix instead.
 { config, pkgs, username, ... }:
 {
+  # the shared core: nix settings, user, network, CA trust, GC ...
   imports = [ ./common.nix ];
 
   # ---------- System level (NixOS) ----------
@@ -39,7 +40,6 @@
   environment.etc."pulse/client.conf".text = "autospawn = no\n";
 
   fonts.packages = [ pkgs.nerd-fonts.jetbrains-mono ];
-
 
   #APPS--------------------------------------------
 
