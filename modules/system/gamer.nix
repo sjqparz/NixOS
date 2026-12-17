@@ -21,10 +21,8 @@
           DXVK_HDR = "1";
         };
         args = [
-         #"--xwayland-count 1"
          "--adaptive-sync"
          "--hdr-enabled"
-         #"--hdr-debug-force-output"
         ];
       };
     };
