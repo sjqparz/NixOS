@@ -43,21 +43,10 @@
   # ---------- Time & locale ----------
   time.timeZone = "America/New_York";
 
-  # US English as the default, and extraLocaleSettings pins each LC_*
-  # category (paper size, time format, phone/number formats, ...) to it
-  # explicitly so nothing falls back to odd defaults.
+  # US English everywhere. This one line also covers every LC_* category
+  # (paper size, time format, ...) since they fall back to it; the old
+  # extraLocaleSettings block set all nine to this same value — a no-op.
   i18n.defaultLocale = "en_US.UTF-8";
-  i18n.extraLocaleSettings = {
-    LC_ADDRESS = "en_US.UTF-8";
-    LC_IDENTIFICATION = "en_US.UTF-8";
-    LC_MEASUREMENT = "en_US.UTF-8";
-    LC_MONETARY = "en_US.UTF-8";
-    LC_NAME = "en_US.UTF-8";
-    LC_NUMERIC = "en_US.UTF-8";
-    LC_PAPER = "en_US.UTF-8";
-    LC_TELEPHONE = "en_US.UTF-8";
-    LC_TIME = "en_US.UTF-8";
-  };
 
   # ---------- Users & shell ----------
   # My account on every host.

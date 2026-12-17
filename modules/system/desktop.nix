@@ -1,6 +1,6 @@
 # Desktop base: common core + graphics/audio/consumer apps + Home Manager.
 # Renamed from base.nix; headless machines use server.nix instead.
-{ config, pkgs, username, ... }:
+{ pkgs, username, ... }:
 {
   # the shared core: nix settings, user, network, CA trust, GC ...
   imports = [ ./common.nix ];
