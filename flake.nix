@@ -42,7 +42,6 @@
               };
             })
          ];} 
-          ./modules/system/base.nix
           ./hosts/${hostname}
           { networking.hostName = hostname; }
         ];

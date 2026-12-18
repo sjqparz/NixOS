@@ -5,6 +5,7 @@
 {
   imports = [
     ./hardware.nix
+    ../../modules/system/desktop.nix   # base: common + desktop stack
     ../../modules/system/home-manager.nix
     ../../modules/home/plasma.nix
     ../../modules/home/hyprland.nix
