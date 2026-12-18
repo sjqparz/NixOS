@@ -36,7 +36,7 @@
     
     lufus
 
-    #ungoogled-chromium
+    chromium
   ];
 
   fileSystems."/mnt/truenas/dump" = {
@@ -97,6 +97,8 @@
     enable32Bit = true;
   };
 
+  hardware.wooting.enable = true;
+  
   networking.hostName = "quarziale";
 
   services.printing.enable = true;
