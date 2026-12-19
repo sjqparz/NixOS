@@ -2,8 +2,11 @@
 
 {
   # 1. Enable the service and the firewall
-  services.tailscale.enable = true;
-  services.tailscale.useRoutingFeatures = "client";
+  services.tailscale = {
+    enable = true;
+    useRoutingFeatures = "client";
+    extraUpFlags = [ "--accept-routes" ];
+  };
   services.resolved.enable = true;
   networking.nftables.enable = true;
   networking.firewall = {
