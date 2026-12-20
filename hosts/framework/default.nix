@@ -32,9 +32,16 @@
   fileSystems."/mnt/truenas/obsidian" = {
     device = "//42.0.69.27/obsidian";
     fsType = "cifs";
-    options = let 
-      automount_opts = "x-systemd.automount,noauto,x-systemd.idle-timeout=60,x-systemd.device-timeout=5s,x-systemd.mount-timeout=5s";
-    in ["${automount_opts},credentials=/home/sean/.smb/truenas-smb-creds,uid=1000,gid=1000"];
+    options = [
+      "credentials=/home/sean/.smb/truenas-smb-creds"
+      "uid=1000"
+      "gid=1000"                       
+      "x-systemd.automount"
+      "noauto"
+      "_netdev"
+      "x-systemd.device-timeout=5s"
+      "x-systemd.mount-timeout=5s"
+    ];
   };
 
   services.fwupd.enable = true;
