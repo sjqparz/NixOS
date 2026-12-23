@@ -93,13 +93,12 @@
 
     gtk = {
       enable = true;
+      gtk2.force = true;
       iconTheme = {
         package = pkgs.papirus-icon-theme;
         name = "Papirus-Dark";
       };
     };
-
-    home.file.".gtkrc-2.0".force = true;
 
     #Pywalfox DMS integration
     home.file.".cache/wal/colors.json" = {

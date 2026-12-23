@@ -26,7 +26,7 @@
     sleek-grub-theme
     obsidian
     
-    nemo-with-extensions
+    #nemo-with-extensions
     file-roller
     
     davinci-resolve
@@ -34,7 +34,7 @@
     proton-vpn
     orca-slicer
     
-    lufus
+    impression
 
     chromium
   ];

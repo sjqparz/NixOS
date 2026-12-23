@@ -6,6 +6,12 @@
       systemd.enable = true;
     };
 
+  programs.dux-files = {
+      enable = true;
+      systemd.enable = true;
+  };
+  xdg.portal.config.common."org.freedesktop.impl.portal.FileChooser" = [ "dfiles" ];
+
   home-manager.users.${username} = {
     imports = [ inputs.dms.homeModules.dank-material-shell ];
 

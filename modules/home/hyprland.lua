@@ -23,7 +23,7 @@ end)
 
 -- Set programs that you use
 local terminal    = "kitty"
-local fileManager = "nemo"
+local fileManager = "dfiles"
 
 -------------------------------
 ---- ENVIRONMENT VARIABLES ----
