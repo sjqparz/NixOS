@@ -12,10 +12,17 @@
       #../../modules/home/noctalia.nix
       ../../modules/home/dms.nix
       #../../modules/home/serpantinum.nix
+      ../../modules/home/radicle.nix
       ../../modules/system/gamer.nix
 
       inputs.skwd-wall.nixosModules.default
     ];
+
+  # nixpkgs flags radicle-node as insecure: traffic between nodes is not
+  # encrypted/authenticated, which matters for PRIVATE repos. This host only
+  # clones public content-addressed repos (PengVIn), so the noted issue does
+  # not apply; permit it here, scoped to this machine.
+  nixpkgs.config.permittedInsecurePackages = [ "radicle-node-1.10.3" ];
 
   environment.systemPackages = with pkgs; [
     alsa-utils
