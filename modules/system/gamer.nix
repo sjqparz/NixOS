@@ -2,12 +2,12 @@
 {
 
 #--------COMMANDS FOR STEAM--------#
-#All GAMES:
+#All GAMES: 
+#  Proton-GE Latest
 #  gamemoderun %command%
-#  gamescope -W 3840 -H 2160 -f 
 
 #HDR GAMES:
-#  PROTON_ENABLE_WAYLAND=1 PROTON_ENABLE_HDR=1
+#  PROTON_ENABLE_WAYLAND=1 PROTON_ENABLE_HDR=1 WAYLANDDRV_PRIMARY_MONITOR=HDMI-A-2 gamemoderun %command%
 #----------------------------------#
     
     programs.steam = {
