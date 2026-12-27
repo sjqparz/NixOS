@@ -13,13 +13,23 @@
   xdg.portal.config.common."org.freedesktop.impl.portal.FileChooser" = [ "dfiles" ];
 
   home-manager.users.${username} = {
-    imports = [ inputs.dms.homeModules.dank-material-shell ];
+    imports = [ 
+      inputs.dms.homeModules.dank-material-shell
+      inputs.dms-plugin-registry.homeModules.default
+    ];
 
     programs.dank-material-shell = {
       enable = true;
       enableSystemMonitoring = true;
       enableDynamicTheming = true;
       enableAudioWavelength = true;
+
+      plugins = {
+        wallpaperCarousel.enable = true;
+        dmsThemeSync.enable = true;
+        quickCapture.enable = true;
+        calculator.enable = true;
+      };
     };
 
     wayland.windowManager.hyprland.extraConfig = ''

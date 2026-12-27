@@ -19,6 +19,7 @@
     noctalia.url = "github:noctalia-dev/noctalia/cachix";
     serpantinum.url = "github:ilyamiro/serpantinum";
     dms.url = "github:duxlabs-dev/dux-shell/stable";
+    dms-plugin-registry.url = "github:duxlabs-dev/dux-plugin-registry";
   };
 
   outputs = { nixpkgs, nixpkgs-unstable, ... }@inputs:
