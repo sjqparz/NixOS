@@ -19,11 +19,6 @@
     noctalia.url = "github:noctalia-dev/noctalia/cachix";
     serpantinum.url = "github:ilyamiro/serpantinum";
     dms.url = "github:duxlabs-dev/dux-shell/stable";
-
-    skwd-wall = {
-      url = "github:liixini/skwd-wall/nix";
-      inputs.nixpkgs.follows = "nixpkgs-unstable";
-    };
   };
 
   outputs = { nixpkgs, nixpkgs-unstable, ... }@inputs:
@@ -53,5 +48,5 @@
         framework = mkHost "framework";
       };
     };
-
+    
 }

@@ -13,8 +13,6 @@
       ../../modules/home/dms.nix
       #../../modules/home/serpantinum.nix
       ../../modules/system/gamer.nix
-
-      inputs.skwd-wall.nixosModules.default
     ];
 
   environment.systemPackages = with pkgs; [
@@ -107,8 +105,6 @@
 
   home-manager.users.${username}.wayland.windowManager.hyprland.extraConfig =
     builtins.readFile ./monitor.lua;
-
-  services.skwd-deck.enable = true;
 
   services.displayManager.defaultSession = "hyprland";
   services.xserver.displayManager.setupCommands = ''

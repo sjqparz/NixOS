@@ -36,6 +36,8 @@
     
     #Xbox controller support
     hardware.xpadneo.enable = true;
+    #Blocks xbox controller from connecting to hidraw, which fails to work with steam
+
 
     environment.systemPackages = with pkgs; [
         protonplus
