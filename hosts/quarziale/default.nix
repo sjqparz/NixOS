@@ -12,6 +12,29 @@
       ../../modules/system/gamer.nix
     ];
 
+  # Steam/xpadneo collision over the Xbox Elite pad's raw HID node.
+  # xpadneo claims the pad over Bluetooth; its evdev path (js*/event*)
+  # carries input fine, but Steam's SDL also opens the pad's raw hidraw
+  # node and speaks the wired Xbox 360 protocol to a Bluetooth pad, which
+  # never answers: Steam shows the pad connected and reads no inputs.
+  # Denying that hidraw node forces Steam onto evdev. This is the permanent
+  # form of the manual `sudo chmod 000 /dev/hidrawN`.
+  #
+  # Placement matters: udev reads rule files in lexicographic order, and
+  # Steam's 99-steam-controller-perms.rules re-tags every hidraw node with
+  # uaccess (an ACL for the seat user), so rules sorting before it lose.
+  # services.udev.extraRules lands in 99-local.rules and therefore cannot
+  # win; this file sorts last, installed via services.udev.packages.
+  services.udev.packages = [
+    (pkgs.writeTextFile {
+      name = "zz-hidraw-deny-xpadneo";
+      destination = "/etc/udev/rules.d/zz-hidraw-deny-xpadneo.rules";
+      text = ''
+        ACTION!="remove", DRIVERS=="xpadneo", SUBSYSTEM=="hidraw", MODE:="0000", TAG-="uaccess"
+      '';
+    })
+  ];
+
   environment.systemPackages = with pkgs; [
     alsa-utils
     cifs-utils
