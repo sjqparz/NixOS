@@ -29,6 +29,7 @@
         dmsThemeSync.enable = true;
         quickCapture.enable = true;
         calculator.enable = true;
+        amdGpuMonitor.enable = true;
       };
     };
 

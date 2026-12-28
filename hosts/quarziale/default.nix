@@ -64,49 +64,53 @@
     ];
   };
 
-  boot.loader.systemd-boot.enable = false;
-  boot.loader.efi.canTouchEfiVariables = true;
-  boot.loader.grub = {
-    enable = true;
-    efiSupport = true;
-    device = "nodev";
-    theme = pkgs.sleek-grub-theme.override {
-      withStyle = "dark";
+  boot.loader = { 
+    systemd-boot.enable = false;
+    efi.canTouchEfiVariables = true;
+    grub = {
+      enable = true;
+      efiSupport = true;
+      device = "nodev";
+      theme = pkgs.sleek-grub-theme.override {
+        withStyle = "dark";
+      };
+      extraEntries = ''
+        menuentry "Windows" {
+          insmod part_gpt
+          insmod fat
+          insmod search_fs_uuid
+          insmod chain
+          search --fs-uuid --set=root D04E-B4B1
+          chainloader /EFI/Microsoft/Boot/bootmgfw.efi
+        }
+      '';
     };
-    extraEntries = ''
-      menuentry "Windows" {
-        insmod part_gpt
-        insmod fat
-        insmod search_fs_uuid
-        insmod chain
-        search --fs-uuid --set=root D04E-B4B1
-        chainloader /EFI/Microsoft/Boot/bootmgfw.efi
-      }
-    '';
   };
 
   time.hardwareClockInLocalTime = true;
-
-  hardware.graphics = {
-    enable = true;
-    enable32Bit = true;
-  };
-
-  hardware.wooting.enable = true;
-  
   networking.hostName = "quarziale";
 
-  services.printing.enable = true;
+  hardware = {
+    graphics = {
+      enable = true;
+      enable32Bit = true;
+    };
+    wooting.enable = true;
+    alsa.enablePersistence = true;
+  };
 
-  hardware.alsa.enablePersistence = true;
-
-  home-manager.users.${username}.wayland.windowManager.hyprland.extraConfig =
-    builtins.readFile ./monitor.lua;
-
-  services.displayManager.defaultSession = "hyprland";
-  services.xserver.displayManager.setupCommands = ''
+  services = { 
+    printing.enable = true;
+    displayManager.defaultSession = "hyprland";
+    xserver.displayManager.setupCommands = ''
     ${pkgs.xrandr}/bin/xrandr --output HDMI-A-1 --off --output HDMI-A-2 --auto --primary
-  ''; 
+  '';
+  };
+
+  home-manager.users.${username} = { 
+    wayland.windowManager.hyprland.extraConfig = builtins.readFile ./monitor.lua;
+    home.sessionVariables.SDL_JOYSTICK_HIDAPI_XBOX = "0";
+  };
   
 system.stateVersion = "26.11"; 
 
