@@ -34,6 +34,29 @@
     chromium
   ];
 
+  boot.loader = { 
+    systemd-boot.enable = false;
+    efi.canTouchEfiVariables = true;
+    grub = {
+      enable = true;
+      efiSupport = true;
+      device = "nodev";
+      theme = pkgs.sleek-grub-theme.override {
+        withStyle = "dark";
+      };
+      extraEntries = ''
+        menuentry "Windows" {
+          insmod part_gpt
+          insmod fat
+          insmod search_fs_uuid
+          insmod chain
+          search --fs-uuid --set=root D04E-B4B1
+          chainloader /EFI/Microsoft/Boot/bootmgfw.efi
+        }
+      '';
+    };
+  };
+
   fileSystems."/mnt/truenas/dump" = {
     device = "//42.0.69.27/dump";
     fsType = "cifs";
@@ -64,30 +87,6 @@
     ];
   };
 
-  boot.loader = { 
-    systemd-boot.enable = false;
-    efi.canTouchEfiVariables = true;
-    grub = {
-      enable = true;
-      efiSupport = true;
-      device = "nodev";
-      theme = pkgs.sleek-grub-theme.override {
-        withStyle = "dark";
-      };
-      extraEntries = ''
-        menuentry "Windows" {
-          insmod part_gpt
-          insmod fat
-          insmod search_fs_uuid
-          insmod chain
-          search --fs-uuid --set=root D04E-B4B1
-          chainloader /EFI/Microsoft/Boot/bootmgfw.efi
-        }
-      '';
-    };
-  };
-
-  time.hardwareClockInLocalTime = true;
   networking.hostName = "quarziale";
 
   hardware = {
@@ -112,6 +111,8 @@
     home.sessionVariables.SDL_JOYSTICK_HIDAPI_XBOX = "0";
   };
   
+time.hardwareClockInLocalTime = true;
+
 system.stateVersion = "26.11"; 
 
 }

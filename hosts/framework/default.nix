@@ -13,9 +13,6 @@
       ../../modules/system/tailscale.nix
     ];
 
-  boot.loader.systemd-boot.enable = true;
-  boot.loader.efi.canTouchEfiVariables = true;
-
   environment.systemPackages = with pkgs; [
     alsa-utils
     cifs-utils
@@ -28,6 +25,11 @@
     proton-vpn
     zoom-us
   ];
+
+  boot.loader = { 
+    systemd-boot.enable = true;
+    efi.canTouchEfiVariables = true;
+  };
 
   fileSystems."/mnt/truenas/obsidian" = {
     device = "//42.0.69.27/obsidian";
@@ -44,32 +46,30 @@
     ];
   };
 
-  services.fwupd.enable = true;
-  services.fprintd.enable = true;
+  networking = {
+    hostName = "framework";
+    wireless.enable = true;
+  };
 
-  services.libinput.enable= true;
-
-  time.hardwareClockInLocalTime = true;
-
-  networking.hostName = "framework";
-  networking.wireless.enable = true;
-
-  services.pipewire.wireplumber.extraConfig."10-bluez" = {
-    "monitor.bluez.properties" = {
-    # default minus a2dp_sink: the laptop never competes with itself
-    # for the AVDTP session when the headphones expose Source + Sink
-    "bluez5.roles" = [ "a2dp_source" "bap_sink" "bap_source" "hfp_hf" "hfp_ag" ];
+  hardware.alsa.enablePersistence = true;
+  
+  services = {
+    fwupd.enable = true;
+    fprintd.enable = true;
+    printing.enable = true;
+    libinput.enable = true;
+    displayManager.defaultSession = "plasma";
+    pipewire.wireplumber.extraConfig."10-bluez" = {
+      "monitor.bluez.properties" = {
+        "bluez5.roles" = [ "a2dp_source" "bap_sink" "bap_source" "hfp_hf" "hfp_ag" ];
+      };
     };
   };
 
-  services.printing.enable = true;
-
-  hardware.alsa.enablePersistence = true;
-
-home-manager.users.${username}.wayland.windowManager.hyprland.extraConfig =
+  home-manager.users.${username}.wayland.windowManager.hyprland.extraConfig =
     builtins.readFile ./monitor.lua;
 
-services.displayManager.defaultSession = "plasma";
+time.hardwareClockInLocalTime = true;
 
 system.stateVersion = "26.05"; 
 
