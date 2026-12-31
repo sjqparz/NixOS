@@ -4,9 +4,7 @@
   imports =
     [
       ./hardware.nix
-      ../../modules/system/desktop.nix
-      ../../modules/system/home-manager.nix
-      ../../modules/system/sddm.nix
+      ../../modules/system/desktop.nix   # base: common + home-manager + sddm
       ../../modules/home/hyprland.nix
       ../../modules/home/dms.nix
       ../../modules/system/gamer.nix
@@ -63,7 +61,7 @@
     options = [
       "credentials=/home/sean/.smb/truenas-smb-creds"
       "uid=1000"
-      "gid=1000"                       
+      "gid=1000"
       "x-systemd.automount"
       "noauto"
       "_netdev"
@@ -78,7 +76,7 @@
     options = [
       "credentials=/home/sean/.smb/truenas-smb-creds"
       "uid=1000"
-      "gid=1000"                       
+      "gid=1000"
       "x-systemd.automount"
       "noauto"
       "_netdev"
@@ -110,9 +108,9 @@
     wayland.windowManager.hyprland.extraConfig = builtins.readFile ./monitor.lua;
     home.sessionVariables.SDL_JOYSTICK_HIDAPI_XBOX = "0";
   };
-  
+
+
 time.hardwareClockInLocalTime = true;
 
-system.stateVersion = "26.11"; 
-
+system.stateVersion = "26.11";
 }

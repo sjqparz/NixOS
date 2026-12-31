@@ -1,8 +1,16 @@
 # Settings shared by every host, desktop or server.
 # Don't import this directly into hosts/<name> — import desktop.nix or
 # server.nix instead; each one pulls this in and adds its own baseline.
-{ pkgs, username, ... }:
+{ lib, pkgs, username, release, ... }:
 {
+  # The migration baseline for the whole fleet, derived from the locked
+  # nixpkgs via the `release` binding in flake.nix, so it can never disagree
+  # with the channel a host is built from. mkDefault is deliberate: a
+  # per-host `system.stateVersion = "YY.MM";` still wins, which is the escape
+  # hatch for a machine that must stay on an older baseline. Do not add one
+  # to "tidy up" — see the policy header in flake.nix.
+  system.stateVersion = lib.mkDefault release;
+
   # ---------- Nix ----------
   # Turn on the modern `nix` subcommands and the flake syntax —
   # this is what makes `nixos-rebuild switch --flake .#host` work at all.

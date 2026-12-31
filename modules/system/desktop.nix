@@ -1,9 +1,17 @@
 # Desktop base: common core + graphics/audio/consumer apps + Home Manager.
 # Renamed from base.nix; headless machines use server.nix instead.
-{ pkgs, username, ... }:
+{ pkgs, username, release, ... }:
 {
   # the shared core: nix settings, user, network, CA trust, GC ...
-  imports = [ ./common.nix ];
+  imports = [
+    ./common.nix
+    # Spine every graphical host used to repeat one by one: the
+    # home-manager plumbing (./home-manager.nix wires up the flake module
+    # plus useGlobalPkgs/sharedModules) and the display manager. A host now
+    # lists only what is truly its own (hardware, session, extra services).
+    ./home-manager.nix
+    ./sddm.nix
+  ];
 
   # ---------- System level (NixOS) ----------
   environment.systemPackages = with pkgs; [
@@ -21,6 +29,14 @@
   hardware.bluetooth.enable = true;
   services.tuned.enable = true;
   services.upower.enable = true;
+
+  # Identical on every desktop host, so declared once here instead of in
+  # each hosts/<name>/default.nix: CUPS for printers/scanners, ALSA state
+  # restore (keeps mixer levels across reboots under PipeWire), and a
+  # hardware clock set to local time (dual-boot boxes).
+  services.printing.enable = true;
+  hardware.alsa.enablePersistence = true;
+  time.hardwareClockInLocalTime = true;
 
   # Enable sound with pipewire.
   services.pulseaudio.enable = false;
@@ -80,7 +96,10 @@
 
   # ---------- User level (Home Manager) ----------
   home-manager.users.${username} = { config, pkgs, ... }: {
-    home.stateVersion = "26.11";
+    # Rides the same release binding as system.stateVersion; they are still
+    # two separate baselines (home-manager has its own release train, see
+    # the URL in flake.nix), so check both when bumping.
+    home.stateVersion = release;
 
     home.pointerCursor = {
       enable = true;

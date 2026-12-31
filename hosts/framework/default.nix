@@ -4,9 +4,7 @@
   imports =
     [
       ./hardware.nix
-      ../../modules/system/desktop.nix   # base: common + desktop stack
-      ../../modules/system/home-manager.nix
-      ../../modules/system/sddm.nix
+      ../../modules/system/desktop.nix   # base: common + home-manager + sddm
       ../../modules/home/plasma.nix
       #../../modules/home/hyprland.nix
       #../../modules/home/serpantinum.nix
@@ -37,7 +35,7 @@
     options = [
       "credentials=/home/sean/.smb/truenas-smb-creds"
       "uid=1000"
-      "gid=1000"                       
+      "gid=1000"
       "x-systemd.automount"
       "noauto"
       "_netdev"
@@ -52,7 +50,7 @@
   };
 
   hardware.alsa.enablePersistence = true;
-  
+
   services = {
     fwupd.enable = true;
     fprintd.enable = true;
@@ -69,8 +67,8 @@
   home-manager.users.${username}.wayland.windowManager.hyprland.extraConfig =
     builtins.readFile ./monitor.lua;
 
+
 time.hardwareClockInLocalTime = true;
 
-system.stateVersion = "26.05"; 
-
+system.stateVersion = "26.05";
 }
